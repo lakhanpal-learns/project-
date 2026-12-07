@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Monitoring Dashboard</title>
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --panel: #131a22;
+        --border: #24303d;
+        --text: #e6edf3;
+        --muted: #8b98a5;
+        --accent: #22c55e;
+        --blue: #3b82f6;
+        --danger: #ef4444;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(1100px 560px at 8% -12%, rgba(34, 197, 94, 0.13), transparent 60%),
+          radial-gradient(900px 520px at 108% 6%, rgba(59, 130, 246, 0.11), transparent 55%),
+          radial-gradient(700px 420px at 50% 120%, rgba(239, 68, 68, 0.06), transparent 60%),
+          linear-gradient(180deg, #0b0f14 0%, #0a0d12 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        padding: 24px;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(circle at 50% 20%, #000 0%, transparent 75%);
+        -webkit-mask-image: radial-gradient(circle at 50% 20%, #000 0%, transparent 75%);
+      }
+      body > * { position: relative; z-index: 1; }
+      .toprow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      h1 { font-size: 1.3rem; margin: 0; }
+      .live {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .pulse {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        animation: pulse 1.8s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+        70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+      .card {
+        background: rgba(19, 26, 34, 0.82);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 18px;
+        min-width: 132px;
+      }
+      .card .label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      .card .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+      .card .value.green { color: var(--accent); }
+      .card .value.blue { color: var(--blue); }
+      .card .value.red { color: var(--danger); }
+      .panel {
+        background: rgba(19, 26, 34, 0.82);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        overflow-x: auto;
+      }
+      .panel h2 { font-size: 1rem; margin: 0 0 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+      th { color: var(--muted); font-weight: 500; }
+      input {
+        background: #1b2430;
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: 8px;
+        outline: none;
+      }
+      input:focus { border-color: var(--accent); }
+      button {
+        background: var(--accent);
+        color: #04120a;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.danger { background: var(--danger); color: #fff; }
+      .muted { color: var(--muted); font-size: 0.85rem; }
+      .login { max-width: 420px; }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        color: #86efac;
+        font-size: 0.72rem;
+      }
+      .badge.local { background: rgba(139, 152, 165, 0.15); border-color: var(--border); color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="toprow">
+      <h1>Live Monitoring Dashboard</h1>
+      <div class="live">
+        <span class="pulse"></span>
+        <span>Live</span>
+        <span>·</span>
+        <span id="liveClock">--:--:--</span>
+        <span>·</span>
+        <span>uptime <span id="uptime">--</span></span>
+      </div>
+    </div>
+
+    <div class="panel login" id="loginPanel">
+      <h2>Sign in</h2>
+      <p class="muted">Enter the ADMIN_TOKEN from your environment file.</p>
+      <div class="row">
+        <input id="tokenInput" type="password" placeholder="Admin token" />
+        <button onclick="login()">Enter</button>
+      </div>
+    </div>
+
+    <div id="dashboard" style="display: none">
+      <div class="row" id="statsRow"></div>
+
+      <div class="panel">
+        <h2>Live connections</h2>
+        <table>
+          <thead>
+            <tr><th>IP</th><th>Location</th><th>Connected for</th></tr>
+          </thead>
+          <tbody id="connectionsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Ban an IP</h2>
+        <div class="row">
+          <input id="banIp" placeholder="IP address" />
+          <input id="banReason" placeholder="Reason" />
+          <button class="danger" onclick="banIp()">Ban</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Recent reports</h2>
+        <table>
+          <thead><tr><th>IP</th><th>Reason</th><th>Time</th></tr></thead>
+          <tbody id="reportsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Banned IPs</h2>
+        <table>
+          <thead><tr><th>IP</th><th>Reason</th><th>Time</th><th></th></tr></thead>
+          <tbody id="bannedBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      let token = '';
+
+      function headers() {
+        return { 'x-admin-token': token, 'Content-Type': 'application/json' };
+      }
+
+      function fmtTime(ts) {
+        return new Date(ts).toLocaleTimeString();
+      }
+
+      function fmtDuration(ms) {
+        const total = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        if (h) return h + 'h ' + m + 'm';
+        if (m) return m + 'm ' + s + 's';
+        return s + 's';
+      }
+
+      function fmtUptime(seconds) {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = Math.floor(seconds % 60);
+        return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + s + 's';
+      }
+
+      function tickClock() {
+        document.getElementById('liveClock').textContent = new Date().toLocaleTimeString();
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      async function login() {
+        const input = document.getElementById('tokenInput').value.trim();
+        if (!input) return;
+        token = input;
+        const res = await fetch('/api/admin/stats', { headers: headers() });
+        if (!res.ok) {
+          alert('Invalid token');
+          return;
+        }
+        document.getElementById('loginPanel').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        refresh();
+        setInterval(refresh, 3000);
+      }
+
+      async function refresh() {
+        const [statsRes, reportsRes, bannedRes, connRes, healthRes] = await Promise.all([
+          fetch('/api/admin/stats', { headers: headers() }),
+          fetch('/api/admin/reports', { headers: headers() }),
+          fetch('/api/admin/banned', { headers: headers() }),
+          fetch('/api/admin/connections', { headers: headers() }),
+          fetch('/api/health'),
+        ]);
+        if (!statsRes.ok) return;
+
+        const stats = await statsRes.json();
+        const reports = await reportsRes.json();
+        const banned = await bannedRes.json();
+        const connections = connRes.ok ? await connRes.json() : [];
+        const health = healthRes.ok ? await healthRes.json() : {};
+
+        if (typeof health.uptime === 'number') {
+          document.getElementById('uptime').textContent = fmtUptime(health.uptime);
+        }
+
+        document.getElementById('statsRow').innerHTML = `
+          <div class="card"><div class="label">Active pairs</div><div class="value green">${stats.activePairs}</div></div>
+          <div class="card"><div class="label">Waiting</div><div class="value">${stats.waiting}</div></div>
+          <div class="card"><div class="label">Live connections</div><div class="value blue">${stats.activeConnections}</div></div>
+          <div class="card"><div class="label">Unique IPs</div><div class="value blue">${stats.uniqueIps}</div></div>
+          <div class="card"><div class="label">Total connections</div><div class="value">${stats.connections}</div></div>
+          <div class="card"><div class="label">Blocked msgs</div><div class="value red">${stats.blockedMessages}</div></div>
+          <div class="card"><div class="label">Reports</div><div class="value">${stats.reports}</div></div>
+          <div class="card"><div class="label">Banned</div><div class="value red">${stats.banned}</div></div>
+        `;
+
+        document.getElementById('connectionsBody').innerHTML = connections.length
+          ? connections
+              .map((c) => {
+                const location = c.city || c.country
+                  ? (c.city ? c.city + ', ' : '') + (c.country || '')
+                  : 'Unknown';
+                const local = c.country === 'Local';
+                return `<tr>
+                  <td>${c.ip}</td>
+                  <td><span class="badge ${local ? 'local' : ''}">${location}</span></td>
+                  <td>${fmtDuration(Date.now() - c.connectedAt)}</td>
+                </tr>`;
+              })
+              .join('')
+          : '<tr><td colspan="3" class="muted">No live connections</td></tr>';
+
+        document.getElementById('reportsBody').innerHTML = reports.length
+          ? reports
+              .map((r) => `<tr><td>${r.ip}</td><td>${r.reason}</td><td>${fmtTime(r.at)}</td></tr>`)
+              .join('')
+          : '<tr><td colspan="3" class="muted">No reports yet</td></tr>';
+
+        document.getElementById('bannedBody').innerHTML = banned.length
+          ? banned
+              .map(
+                (b) =>
+                  `<tr><td>${b.ip}</td><td>${b.reason}</td><td>${fmtTime(b.at)}</td>` +
+                  `<td><button class="danger" onclick="unban('${b.ip}')">Unban</button></td></tr>`
+              )
+              .join('')
+          : '<tr><td colspan="4" class="muted">No bans yet</td></tr>';
+      }
+
+      async function banIp() {
+        const ip = document.getElementById('banIp').value.trim();
+        const reason = document.getElementById('banReason').value.trim() || 'manual';
+        if (!ip) return;
+        await fetch('/api/admin/ban', {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ ip, reason }),
+        });
+        document.getElementById('banIp').value = '';
+        document.getElementById('banReason').value = '';
+        refresh();
+      }
+
+      async function unban(ip) {
+        await fetch('/api/admin/unban', {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ ip }),
+        });
+        refresh();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Motion language borrowed from high-energy explainer editing:
+ * kinetic type, beat-locked reveals, shape carry-through and one signature
+ * "hero" moment. Everything is transform/opacity only and honors reduced motion.
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* -------- scroll reveal (driven by public/motion.js) -------- */
+  .mg-reveal {
+    opacity: 0;
+    transform: translateY(26px) scale(0.99);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--mg-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .mg-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* -------- kinetic headline -------- */
+  .mg-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.58em) rotate(2deg);
+    animation: mg-word-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--mg-delay, 0ms);
+  }
+
+  @keyframes mg-word-in {
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0);
+    }
+  }
+
+  /* -------- gradient text -------- */
+  .mg-gradient-text {
+    background: linear-gradient(100deg, #4f46e5 0%, #8b5cf6 38%, #ec4899 64%, #f59e0b 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 9s ease infinite;
+  }
+
+  /* -------- ambient orbs / mesh -------- */
+  .mg-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(46px);
+    opacity: 0.55;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .mg-grid {
+    background-image:
+      linear-gradient(to right, rgba(79, 70, 229, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(79, 70, 229, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 35%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 35%, #000 20%, transparent 75%);
+  }
+
+  /* -------- shape carry-through divider -------- */
+  .mg-shape-divider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 9999px 9999px 0 0;
+  }
+
+  .mg-shape-divider::before {
+    content: '';
+    position: absolute;
+    inset: -40% -10% auto;
+    height: 160%;
+    background: linear-gradient(120deg, #eef2ff, #fdf2f8 45%, #fffbeb);
+    transform: rotate(-3deg);
+  }
+
+  /* -------- marquee strip -------- */
+  .mg-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+
+  .mg-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* -------- shine sweep on primary CTA -------- */
+  .mg-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .mg-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.45) 45%,
+      transparent 70%
+    );
+    background-size: 220% 100%;
+    animation: shimmer 3.6s linear infinite;
+  }
+
+  /* -------- live badge -------- */
+  .mg-live-dot {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  /* -------- chat typing dots -------- */
+  .mg-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: typing-bounce 1.2s ease-in-out infinite;
+  }
+
+  .mg-typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .mg-typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /* -------- springy press feedback -------- */
+  .mg-press {
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s ease,
+      background-color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .mg-press:hover {
+    transform: translateY(-2px);
+  }
+
+  .mg-press:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* -------- magnetic buttons (public/motion.js) -------- */
+  [data-magnetic] {
+    transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* -------- confetti canvas -------- */
+  #mgConfetti {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta
+      name="description"
+      content="VibeChat — meet someone new in random video chat or join a live interest room. 18+ only."
+    />
+    <title>VibeChat — Random Video Chat</title>
+    <script>
+      (function () {
+        try {
+          var ok = localStorage.getItem('vibechat_age_ok') === '1';
+          document.documentElement.classList.add(ok ? 'age-ok' : 'age-locked');
+        } catch (err) {
+          document.documentElement.classList.add('age-locked');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/tailwind.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to video chat</a>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="menuBtn"
+            class="icon-btn menu-btn"
+            type="button"
+            aria-label="Open chats and rooms"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+          <a class="brand" href="/" aria-label="VibeChat home">
+            <span class="brand-mark" aria-hidden="true">◉</span>
+            <span class="brand-name">Vibe<span>Chat</span></span>
+          </a>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="status-pill" role="status" aria-live="polite" aria-atomic="true">
+            <span class="dot" id="statusDot" aria-hidden="true"></span>
+            <span id="status">Idle</span>
+          </div>
+          <button
+            id="interestsBtn"
+            class="btn small ghost"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="interestsModal"
+          >
+            <span aria-hidden="true">⚙</span>
+            <span class="btn-label">Interests</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-shell">
+        <aside id="sidebar" class="sidebar" aria-label="Chats and interest rooms">
+          <div class="sidebar-head">
+            <div>
+              <p class="eyebrow">Your space</p>
+              <h2>Chats &amp; rooms</h2>
+            </div>
+            <button
+              id="sidebarClose"
+              class="icon-btn sidebar-close"
+              type="button"
+              aria-label="Close chats and rooms"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <div class="sidebar-scroll">
+            <label class="search-field" for="chatSearch">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Search chats and rooms</span>
+              <input
+                id="chatSearch"
+                type="search"
+                placeholder="Search chats or rooms"
+                autocomplete="off"
+              />
+            </label>
+
+            <div id="chatTabs" class="sidebar-tabs" role="group" aria-label="Filter chats and rooms">
+              <button type="button" class="sidebar-tab is-active" data-tab="all" aria-pressed="true">
+                All
+              </button>
+              <button type="button" class="sidebar-tab" data-tab="people" aria-pressed="false">
+                People
+              </button>
+              <button type="button" class="sidebar-tab" data-tab="rooms" aria-pressed="false">
+                Rooms
+              </button>
+              <button type="button" class="sidebar-tab" data-tab="unread" aria-pressed="false">
+                Unread
+                <span id="unreadTabCount" class="tab-count hidden">0</span>
+              </button>
+            </div>
+
+            <section
+              id="conversationsSection"
+              class="sidebar-section"
+              aria-labelledby="conversationsTitle"
+            >
+              <div class="section-heading">
+                <h3 id="conversationsTitle">Your conversations</h3>
+                <span id="conversationCount" class="section-count">0</span>
+              </div>
+              <div id="conversationList" class="sidebar-list"></div>
+            </section>
+
+            <section id="roomsSection" class="sidebar-section" aria-labelledby="roomsTitle">
+              <div class="section-heading">
+                <h3 id="roomsTitle">Interest rooms</h3>
+                <div class="section-heading-actions">
+                  <span id="roomsCount" class="section-count">0</span>
+                  <button
+                    id="newRoomBtn"
+                    class="mini-btn"
+                    type="button"
+                    aria-label="Create an interest room"
+                    aria-expanded="false"
+                    aria-controls="createRoomForm"
+                  >
+                    <span aria-hidden="true">+</span>
+                  </button>
+                </div>
+              </div>
+
+              <form id="createRoomForm" class="create-room hidden">
+                <label class="field-label" for="roomName">Room name</label>
+                <input
+                  id="roomName"
+                  class="text-input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Late-night music"
+                  autocomplete="off"
+                />
+                <label class="field-label" for="roomInterest">Interest / topic</label>
+                <input
+                  id="roomInterest"
+                  class="text-input"
+                  type="text"
+                  maxlength="24"
+                  placeholder="music"
+                  autocomplete="off"
+                />
+                <p id="roomError" class="field-error" role="alert"></p>
+                <div class="form-actions">
+                  <button id="createRoomCancel" class="btn small" type="button">Cancel</button>
+                  <button id="createRoomSubmit" class="btn primary small" type="submit">
+                    Create room
+                  </button>
+                </div>
+              </form>
+
+              <div id="roomList" class="sidebar-list"></div>
+            </section>
+          </div>
+
+          <div class="sidebar-foot">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Text rooms are moderated. Be kind.</span>
+          </div>
+        </aside>
+
+        <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <main id="mainContent" class="main-column" tabindex="-1">
+          <section id="hero" class="hero" aria-labelledby="heroTitle" data-reveal>
+            <span class="mg-orb orb orb-1" data-parallax="18" aria-hidden="true"></span>
+            <span class="mg-orb orb orb-2" data-parallax="-12" aria-hidden="true"></span>
+            <span class="mg-orb orb orb-3" data-parallax="9" aria-hidden="true"></span>
+
+            <div class="hero-copy">
+              <p class="hero-kicker">
+                <span class="live-dot" aria-hidden="true"></span>
+                Random video chat · 18+
+              </p>
+              <h1 id="heroTitle" class="hero-title">
+                <span class="mg-word" style="--mg-delay: 20ms">Meet</span>
+                <span class="mg-word" style="--mg-delay: 110ms">someone</span>
+                <span class="mg-word mg-gradient-text" style="--mg-delay: 200ms">new,</span>
+                <span class="mg-word" style="--mg-delay: 290ms">right</span>
+                <span class="mg-word" style="--mg-delay: 380ms">now.</span>
+              </h1>
+              <p class="hero-sub">
+                One tap, one stranger, real conversation. Add interests for better matches or
+                keep it completely random.
+              </p>
+              <div class="hero-actions">
+                <button
+                  id="heroStartBtn"
+                  class="btn primary lg mg-press mg-shine"
+                  data-magnetic="8"
+                  type="button"
+                >
+                  Start matching
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button id="heroRoomsBtn" class="btn lg" type="button">
+                  Explore rooms
+                </button>
+              </div>
+              <ul class="hero-points">
+                <li>No signup</li>
+                <li>Camera optional</li>
+                <li>Moderated chat</li>
+              </ul>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-visual-ring"></div>
+              <div class="hero-visual-card">
+                <span class="hero-visual-avatar">◉</span>
+                <span class="hero-visual-lines"><i></i><i></i><i></i></span>
+                <span class="hero-visual-live"><span class="live-dot"></span> live match</span>
+              </div>
+              <span class="mg-orb orb-4"></span>
+            </div>
+          </section>
+
+          <section class="interests-strip" aria-labelledby="interestsTitle" data-reveal data-delay="60">
+            <div class="interests-strip-main">
+              <div class="interests-strip-heading">
+                <h2 id="interestsTitle">Interests</h2>
+                <span id="interestCount" class="interest-count">0 of 5 enabled</span>
+              </div>
+              <div id="interestChips" class="chips chips-compact" role="group" aria-label="Enabled interests"></div>
+            </div>
+            <button
+              id="interestsEditBtn"
+              class="btn small"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="interestsModal"
+            >
+              Edit interests
+            </button>
+          </section>
+
+          <div class="layout" data-reveal data-delay="120">
+            <section class="stage" aria-label="Video chat">
+              <div class="stage-tools">
+                <div id="modeSwitch" class="mode-switch" role="group" aria-label="Match mode">
+                  <button
+                    id="modeVideoBtn"
+                    class="mode-btn is-active"
+                    type="button"
+                    data-mode="video"
+                    aria-pressed="true"
+                  >
+                    <span aria-hidden="true">🎥</span> Video + chat
+                  </button>
+                  <button
+                    id="modeChatBtn"
+                    class="mode-btn"
+                    type="button"
+                    data-mode="chat"
+                    aria-pressed="false"
+                  >
+                    <span aria-hidden="true">💬</span> Chat only
+                  </button>
+                </div>
+                <p id="modeHint" class="mode-hint">Camera and mic turn on when you start.</p>
+              </div>
+
+              <div id="videoCard" class="video-card">
+                <video id="remoteVideo" autoplay playsinline aria-label="Stranger's video"></video>
+
+                <div id="remotePlaceholder" class="placeholder" data-state="idle">
+                  <div class="placeholder-visual" aria-hidden="true">
+                    <span class="pulse-ring"></span>
+                    <span class="pulse-ring ring-2"></span>
+                    <span id="placeholderEmoji" class="placeholder-emoji">💬</span>
+                  </div>
+                  <h2 id="placeholderTitle">Meet someone new</h2>
+                  <p id="placeholderText">
+                    Press <strong>Start</strong> to get matched with a random stranger.
+                  </p>
+                </div>
+
+                <span id="strangerTag" class="tag is-hidden">Stranger</span>
+                <button
+                  id="fsBtn"
+                  class="icon-btn"
+                  type="button"
+                  title="Enter fullscreen"
+                  aria-label="Enter fullscreen"
+                  aria-pressed="false"
+                  disabled
+                >
+                  ⛶
+                </button>
+
+                <div id="camOff" class="cam-off hidden">
+                  <div class="cam-off-avatar" aria-hidden="true">?</div>
+                  <strong>Camera is off</strong>
+                  <span>You can still chat with this stranger.</span>
+                </div>
+
+                <div id="localCard" class="local-card">
+                  <video
+                    id="localVideo"
+                    autoplay
+                    playsinline
+                    muted
+                    aria-label="Your camera preview"
+                  ></video>
+                  <div id="localPlaceholder" class="local-placeholder">
+                    <span class="local-placeholder-icon" aria-hidden="true">📷</span>
+                    <span id="localPlaceholderText">Camera off</span>
+                  </div>
+                  <span class="tag you">You</span>
+                </div>
+              </div>
+
+              <div class="controls" role="group" aria-label="Call controls">
+                <div class="control-group">
+                  <button id="startBtn" class="btn primary mg-press" type="button">Start</button>
+                  <button id="nextBtn" class="btn" type="button" disabled>Next</button>
+                  <button id="stopBtn" class="btn" type="button" disabled>Stop</button>
+                </div>
+                <div class="control-group">
+                  <button id="micBtn" class="btn" type="button" disabled title="Start a call to enable your microphone">
+                    🎤 Mic
+                  </button>
+                  <button id="camBtn" class="btn" type="button" disabled title="Start a call to enable your camera">
+                    📷 Cam
+                  </button>
+                  <button
+                    id="reportBtn"
+                    class="btn danger"
+                    type="button"
+                    disabled
+                    title="Report this user and disconnect"
+                  >
+                    🚩 Report
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="chat-panel" aria-labelledby="chatTitle">
+              <div class="chat-head">
+                <div>
+                  <h2 id="chatTitle">Chat</h2>
+                  <p id="chatSub" aria-live="polite">Not connected</p>
+                </div>
+                <span class="chat-badge" title="Adults only">18+</span>
+              </div>
+
+              <div class="chat-body">
+                <div
+                  id="messages"
+                  class="messages"
+                  role="log"
+                  aria-live="polite"
+                  aria-relevant="additions"
+                  aria-label="Chat messages"
+                >
+                  <div id="chatEmpty" class="chat-empty" aria-hidden="true">
+                    <div class="chat-empty-icon">👋</div>
+                    <p class="chat-empty-title">No messages yet</p>
+                    <p class="chat-empty-text">Say hi when you are matched with a stranger.</p>
+                  </div>
+                </div>
+                <button
+                  id="scrollDownBtn"
+                  class="scroll-down hidden"
+                  type="button"
+                  aria-label="Scroll to latest messages"
+                >
+                  <span class="scroll-down-icon" aria-hidden="true">↓</span>
+                  <span id="scrollDownText">New message</span>
+                </button>
+              </div>
+
+              <div id="typing" class="typing" aria-live="polite" aria-atomic="true"></div>
+
+              <form id="chatForm" class="chat-form" autocomplete="off">
+                <div class="composer-row">
+                  <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Type a message..."
+                    aria-label="Message"
+                    aria-describedby="composerMeta"
+                    autocomplete="off"
+                    maxlength="500"
+                    enterkeyhint="send"
+                  />
+                  <button type="submit" class="btn primary send-btn" disabled>Send</button>
+                </div>
+                <div id="composerMeta" class="composer-meta">
+                  <span id="composerHint">Chat unlocks when you are matched</span>
+                  <span id="charCount" class="char-count" aria-hidden="true">0 / 500</span>
+                </div>
+              </form>
+            </aside>
+          </div>
+
+          <section id="groupView" class="group-view hidden" aria-labelledby="groupTitle">
+            <header class="group-head" data-reveal>
+              <div class="group-head-main">
+                <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Interest room</p>
+                <h2 id="groupTitle">Room</h2>
+                <p id="groupTopic" class="group-topic">Topic</p>
+                <p id="groupMembersMeta" class="group-meta">0 members</p>
+              </div>
+              <button id="groupLeaveBtn" class="btn danger small" type="button">Leave room</button>
+            </header>
+
+            <div id="groupMembers" class="member-chips" aria-label="Room members"></div>
+
+            <div class="group-chat">
+              <div class="group-chat-head">
+                <h3>Room chat</h3>
+                <span class="chat-badge">text only</span>
+              </div>
+
+              <div class="chat-body group-chat-body">
+                <div
+                  id="groupMessages"
+                  class="messages"
+                  role="log"
+                  aria-live="polite"
+                  aria-relevant="additions"
+                  aria-label="Room messages"
+                >
+                  <div id="groupEmpty" class="chat-empty" aria-hidden="true">
+                    <div class="chat-empty-icon">🫧</div>
+                    <p class="chat-empty-title">The room is quiet</p>
+                    <p class="chat-empty-text">Say hi and get the conversation going.</p>
+                  </div>
+                </div>
+                <button
+                  id="groupScrollBtn"
+                  class="scroll-down hidden"
+                  type="button"
+                  aria-label="Scroll to latest room messages"
+                >
+                  <span class="scroll-down-icon" aria-hidden="true">↓</span>
+                  <span id="groupScrollText">New messages</span>
+                </button>
+              </div>
+
+              <div id="groupTyping" class="typing" aria-live="polite" aria-atomic="true"></div>
+
+              <form id="groupForm" class="chat-form" autocomplete="off">
+                <div class="composer-row">
+                  <input
+                    id="groupInput"
+                    type="text"
+                    placeholder="Message the room..."
+                    aria-label="Room message"
+                    aria-describedby="groupComposerMeta"
+                    autocomplete="off"
+                    maxlength="500"
+                    enterkeyhint="send"
+                    disabled
+                  />
+                  <button type="submit" id="groupSendBtn" class="btn primary send-btn" disabled>
+                    Send
+                  </button>
+                </div>
+                <div id="groupComposerMeta" class="composer-meta">
+                  <span id="groupComposerHint">Join a room to chat</span>
+                  <span id="groupCharCount" class="char-count" aria-hidden="true">0 / 500</span>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <span>Be respectful. No nudity or explicit content. Report abuse.</span>
+            <span>18+ only · Transcripts stay in this tab</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div
+      id="ageModal"
+      class="modal age-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ageTitle"
+      aria-describedby="ageDesc"
+    >
+      <div class="modal-card">
+        <div class="modal-emoji" aria-hidden="true">🔞</div>
+        <p class="eyebrow">Adults only</p>
+        <h2 id="ageTitle">18+ only</h2>
+        <p id="ageDesc">
+          VibeChat is for adults aged 18 and over. By continuing, you confirm that you are at
+          least 18 years old and agree to be respectful.
+        </p>
+        <div class="modal-actions">
+          <button id="ageYes" class="btn primary" type="button">I am 18 or older</button>
+          <button id="ageNo" class="btn" type="button">Leave</button>
+        </div>
+        <p class="modal-note">
+          No sexual content is permitted on video or chat. Your choice is saved on this device.
+        </p>
+      </div>
+    </div>
+
+    <div
+      id="interestsModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="interestsModalTitle"
+      aria-describedby="interestsModalDesc"
+    >
+      <div class="modal-card interests-modal" tabindex="-1">
+        <header class="modal-head">
+          <div>
+            <p class="eyebrow">Matching preferences</p>
+            <h2 id="interestsModalTitle">Interests</h2>
+            <p id="interestsModalDesc">
+              Tap a saved interest to enable or disable it. Five can be active at once.
+            </p>
+          </div>
+          <button
+            id="interestsClose"
+            class="icon-btn modal-close"
+            type="button"
+            aria-label="Close interest settings"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+
+        <div class="modal-body">
+          <div class="setting-row">
+            <div>
+              <label class="setting-label" for="useInterestsToggle">Enable interests match</label>
+              <p>Prioritize people who share at least one enabled interest.</p>
+            </div>
+            <label class="switch">
+              <input id="useInterestsToggle" type="checkbox" checked />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="sr-only">Enable interests match</span>
+            </label>
+          </div>
+
+          <section class="interest-section" aria-labelledby="savedInterestsTitle">
+            <div class="section-heading">
+              <h3 id="savedInterestsTitle">Your saved interests</h3>
+              <span id="interestModalCount" class="section-count">0 of 5 enabled</span>
+            </div>
+            <div
+              id="savedInterestChips"
+              class="chips saved-chips"
+              role="group"
+              aria-label="Saved interests"
+            ></div>
+            <p id="interestNote" class="interest-note" role="status" aria-live="polite"></p>
+
+            <form id="addInterestForm" class="inline-form">
+              <label class="sr-only" for="interestInput">Add an interest</label>
+              <input
+                id="interestInput"
+                class="text-input"
+                type="text"
+                maxlength="24"
+                placeholder="cooking, trekking, books"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn primary small">Add</button>
+            </form>
+            <p id="interestError" class="field-error" role="alert"></p>
+
+            <div class="preset-wrap">
+              <span class="field-label">Presets</span>
+              <div id="presetChips" class="chips preset-chips"></div>
+            </div>
+          </section>
+
+          <section class="interest-section" aria-labelledby="waitTitle">
+            <h3 id="waitTitle">How long to wait before a random match?</h3>
+            <p class="section-help">
+              We start with shared interests, then widen the search if nobody matches in time.
+            </p>
+            <div id="waitOptions" class="wait-options" role="group" aria-label="Interest match wait time">
+              <button type="button" class="wait-btn" data-wait="5000" aria-pressed="false">5s</button>
+              <button type="button" class="wait-btn" data-wait="10000" aria-pressed="false">10s</button>
+              <button type="button" class="wait-btn" data-wait="15000" aria-pressed="false">15s</button>
+              <button type="button" class="wait-btn is-active" data-wait="30000" aria-pressed="true">30s</button>
+              <button type="button" class="wait-btn" data-wait="60000" aria-pressed="false">1m</button>
+              <button type="button" class="wait-btn" data-wait="300000" aria-pressed="false">5m</button>
+              <button type="button" class="wait-btn" data-wait="900000" aria-pressed="false">15m</button>
+              <button type="button" class="wait-btn" data-wait="3600000" aria-pressed="false">1h</button>
+              <button type="button" class="wait-btn" data-wait="forever" aria-pressed="false">Forever</button>
+            </div>
+            <p id="waitHint" class="section-help wait-hint"></p>
+          </section>
+        </div>
+
+        <footer class="modal-actions modal-footer">
+          <button id="interestsCloseBtn" class="btn" type="button">Close</button>
+          <button id="interestsSaveBtn" class="btn primary" type="button">Save preferences</button>
+        </footer>
+      </div>
+    </div>
+
+    <div
+      id="transcriptModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="transcriptTitle"
+      aria-describedby="transcriptStatus"
+    >
+      <div class="modal-card transcript-card" tabindex="-1">
+        <header class="modal-head">
+          <div>
+            <p class="eyebrow">Session transcript</p>
+            <h2 id="transcriptTitle">Chat transcript</h2>
+            <p id="transcriptStatus">This chat has ended.</p>
+          </div>
+          <button
+            id="transcriptClose"
+            class="icon-btn modal-close"
+            type="button"
+            aria-label="Close transcript"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div id="transcriptMessages" class="transcript-messages"></div>
+        <p class="modal-note">Saved only in this browser tab. No reconnect is attempted.</p>
+        <div class="modal-actions modal-footer">
+          <button id="transcriptCloseBtn" class="btn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/motion.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

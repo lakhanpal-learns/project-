@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e88e5" />
+    <meta
+      name="description"
+      content="Y99 Vibe — free random video chat and international chat rooms with no registration. Meet strangers, join interest rooms and chat safely."
+    />
+    <title>Y99 Vibe — Free Random Chat &amp; Video</title>
+    <link rel="stylesheet" href="/tailwind.css" />
+    <link rel="stylesheet" href="/v2.css" />
+  </head>
+  <body>
+    <!-- Static icon sprite. All icons are trusted inline markup. -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.3 2.4-5.1 5.5-5.1s5.1 1.8 5.5 5.1"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.4c2.8.1 4.3 1.7 4.6 4.3"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10.4h-8.1L7 19.5v-3.6H4.5z" rx="2"/><path d="M8 9.2h8M8 12.4h5.4"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="2.4"/><path d="m15.5 10.4 5.2-2.7v8.6l-5.2-2.7z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.4 3.8 4.5 6.7c-.9.9-.7 3.2.5 5.6 1.6 3.2 4.1 5.7 7.3 7.3 2.4 1.2 4.7 1.4 5.6.5l2.9-2.9-3.8-2.9-1.5 1.7c-1.7-.7-3.9-2.9-4.6-4.6l1.7-1.5z"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.8 21h6.4"/></symbol>
+      <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 0 1 5.6-1.5M15 11.5V14a3 3 0 0 1-5.3 1.8M5.5 11.5a6.5 6.5 0 0 0 10.1 5.4M12 18v3M8.8 21h6.4M3 3l18 18"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+      <symbol id="i-camera-off" viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-9A1.5 1.5 0 0 1 4 7.5z"/><path d="m9.2 11.2 5.6 5.6M14.8 11.2l-5.6 5.6M3 3l18 18"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11.6 20.5 4l-7.4 17-2.1-7.2z"/><path d="m11 13.8 4.6-4.7"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.2 4L17 13H5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5.6c0 4.4-3.2 7.6-8 9.4-4.8-1.8-8-5-8-9.4V6z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+      <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10z"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 12.5 6.5 5h11L20 12.5V19H4z"/><path d="M4 12.5h4.5l1 2h5l1-2H20"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5S14.4 18.2 12 20.5C9.6 18.2 8.4 15.4 8.4 12S9.6 5.8 12 3.5z"/></symbol>
+      <symbol id="i-keyboard-mic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h.01M10.5 11h.01M14 11h.01M17.5 11h.01M8 14h8"/><path d="M12 2.6v2.1M10.4 3.7a1.6 1.6 0 0 0 3.2 0"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8 19 12 7 19.2z"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.2 13.7 9l5.8 1.7-5.8 1.7L12 18.2l-1.7-5.8-5.8-1.7L10.3 9z"/><path d="M18.5 16.5 19.2 19l2.5.7-2.5.7-.7 2.5-.7-2.5-2.5-.7 2.5-.7z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"/><path d="M8 10V7.8a4 4 0 0 1 8 0V10M12 14v2.4"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.6-4.4-7.6-9.5A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7.6 2.7C19.6 15.6 12 20 12 20z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4.3 4.3 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.6A8.5 8.5 0 0 1 8.4 4a8.5 8.5 0 1 0 11.6 11.6z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 7.2"/></symbol>
+      <symbol id="i-room" viewBox="0 0 24 24"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9 20v-6h6v6"/></symbol>
+      <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13.2 3.2c.4 3.4-2.3 4.6-3.4 7.2-1.1-1-1.4-2-1.4-3.2-2 2-3.3 4.2-3.3 6.8a6.8 6.8 0 0 0 13.6 0c0-4.7-3.2-8.4-5.5-10.8z"/></symbol>
+    </svg>
+
+    <div class="app-frame">
+      <div class="app" id="app">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg class="ic"><use href="#i-menu"></use></svg>
+          </button>
+
+          <a class="brand" href="/v2.html" aria-label="Y99 Vibe home">
+            <span class="brand-mark">Y<span class="brand-spark">✦</span></span>
+            <span class="brand-text">Y99<span>.vibe</span></span>
+            <span class="brand-pill">NO SIGN-UP</span>
+          </a>
+
+          <div class="topbar-meta">
+            <span class="conn-pill" id="connectionPill">
+              <span class="live-dot" id="connectionDot"></span>
+              <span id="connectionText">Connecting…</span>
+            </span>
+            <button class="soft-pill interests-top-btn" id="topInterestsBtn" type="button">
+              <svg class="ic"><use href="#i-sparkles"></use></svg>
+              <span>Interests</span>
+              <span class="count-badge" id="interestCountBadge">4</span>
+            </button>
+
+            <div class="user-area">
+              <button class="user-chip" id="userChip" type="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="avatar avatar-sm" id="userAvatar">L</span>
+                <span class="user-chip-text">
+                  <strong id="userName">lucky_4821</strong>
+                  <span><i class="live-dot"></i> Guest · online</span>
+                </span>
+                <svg class="ic chevron"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="icon-btn settings-btn" id="settingsBtn" type="button" aria-label="Preferences">
+                <svg class="ic"><use href="#i-settings"></use></svg>
+              </button>
+
+              <div class="menu-pop" id="menuPop" role="menu" hidden>
+                <button type="button" role="menuitem" data-menu="preferences">
+                  <svg class="ic"><use href="#i-settings"></use></svg><span>Preferences</span>
+                </button>
+                <button type="button" role="menuitem" data-menu="interests">
+                  <svg class="ic"><use href="#i-sparkles"></use></svg><span>Interests &amp; matching</span>
+                </button>
+                <button type="button" role="menuitem" data-menu="theme">
+                  <svg class="ic" id="menuThemeIcon"><use href="#i-moon"></use></svg><span id="menuThemeLabel">Switch to dark</span>
+                </button>
+                <button type="button" role="menuitem" data-menu="safety">
+                  <svg class="ic"><use href="#i-shield"></use></svg><span>Safety &amp; moderation</span>
+                </button>
+                <button type="button" role="menuitem" data-menu="about">
+                  <svg class="ic"><use href="#i-globe"></use></svg><span>About this build</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <nav class="rail" aria-label="Primary">
+            <button class="rail-item" type="button" data-rail="home">
+              <svg class="ic"><use href="#i-room"></use></svg><span>HOME</span>
+            </button>
+            <button class="rail-item is-active" type="button" data-rail="chat">
+              <svg class="ic"><use href="#i-message"></use></svg><span>CHAT</span>
+            </button>
+            <button class="rail-item" type="button" data-rail="people">
+              <svg class="ic"><use href="#i-users"></use></svg><span>PEOPLE</span>
+            </button>
+            <button class="rail-item" type="button" data-rail="rooms">
+              <svg class="ic"><use href="#i-globe"></use></svg><span>ROOMS</span>
+            </button>
+            <span class="rail-spacer"></span>
+            <button class="rail-item" type="button" data-rail="safety">
+              <svg class="ic"><use href="#i-shield"></use></svg><span>SAFE</span>
+            </button>
+            <button class="rail-item" type="button" data-rail="share">
+              <svg class="ic"><use href="#i-heart"></use></svg><span>SHARE</span>
+            </button>
+          </nav>
+
+          <aside class="sidebar" id="sidebar" aria-label="Conversations and rooms">
+            <div class="sidebar-scroll">
+              <div class="side-profile" data-reveal>
+                <div class="avatar avatar-md" id="profileAvatar">L</div>
+                <div class="side-profile-text">
+                  <strong id="profileName">lucky_4821</strong>
+                  <span class="profile-status"><i class="live-dot"></i> Ready to chat</span>
+                </div>
+                <button class="icon-btn on-dark" id="editNameBtn" type="button" aria-label="Edit display name">
+                  <svg class="ic"><use href="#i-edit"></use></svg>
+                </button>
+                <button class="icon-btn on-dark" id="inboxBtn" type="button" aria-label="Notifications">
+                  <svg class="ic"><use href="#i-inbox"></use></svg>
+                </button>
+              </div>
+
+              <div class="side-search">
+                <svg class="ic"><use href="#i-search"></use></svg>
+                <input id="chatSearch" type="search" placeholder="Search chats…" autocomplete="off" maxlength="60" aria-label="Search chats" />
+              </div>
+
+              <div class="side-tabs" role="tablist" aria-label="Conversation filters">
+                <button class="side-tab is-active" type="button" role="tab" data-tab="all" aria-selected="true">All</button>
+                <button class="side-tab" type="button" role="tab" data-tab="people" aria-selected="false">People</button>
+                <button class="side-tab" type="button" role="tab" data-tab="rooms" aria-selected="false">Rooms</button>
+                <button class="side-tab" type="button" role="tab" data-tab="unread" aria-selected="false">Unread <span class="tab-dot" id="unreadDot" hidden></span></button>
+                <button class="side-tab icon-tab" id="archiveBtn" type="button" aria-label="Archived conversations" title="Archived conversations">
+                  <svg class="ic"><use href="#i-inbox"></use></svg>
+                </button>
+              </div>
+
+              <button class="new-random" id="sidebarStartBtn" type="button">
+                <svg class="ic"><use href="#i-play"></use></svg>
+                <span id="sidebarStartLabel">NEW RANDOM CHAT</span>
+              </button>
+
+              <section class="side-section" data-reveal>
+                <div class="side-heading">
+                  <span>Your conversations</span>
+                  <span class="side-count" id="convCount">0</span>
+                </div>
+                <div class="conv-list" id="convList">
+                  <div class="conv-empty" id="convEmpty">
+                    <span class="conv-empty-icon">💬</span>
+                    <p>Your chats will appear here. Start a random match to say hello.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="side-section" data-reveal>
+                <div class="side-heading">
+                  <span>Interest rooms</span>
+                  <button class="link-btn" type="button" id="browseRoomsBtn">Browse</button>
+                </div>
+                <div class="room-list" id="roomList"></div>
+              </section>
+
+              <section class="side-section create-room" data-reveal>
+                <div class="side-heading">
+                  <span>Create a Chat Room</span>
+                  <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>
+                </div>
+                <p class="side-note">Give your idea a home. Invite people &amp; talk about what you love.</p>
+                <form id="createRoomForm" autocomplete="off">
+                  <input id="newRoomName" type="text" placeholder="Room name" maxlength="40" required />
+                  <input id="newRoomTopic" type="text" placeholder="Topic (optional)" maxlength="80" />
+                  <button class="outline-btn" type="submit" id="createRoomBtn">Create room</button>
+                </form>
+              </section>
+
+              <div class="side-safety" data-reveal>
+                <svg class="ic"><use href="#i-shield"></use></svg>
+                <p>Be respectful. No nudity, hate or explicit content. <strong>18+ only.</strong></p>
+              </div>
+            </div>
+
+            <div class="side-footer">
+              <button type="button" id="footerSafety">Safety</button>
+              <span>·</span>
+              <button type="button" id="footerPrefs">Preferences</button>
+              <span class="side-version">v2</span>
+            </div>
+          </aside>
+
+          <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+          <main class="main" id="main">
+            <div class="main-head">
+              <div class="main-title-wrap">
+                <span class="eyebrow"><span class="live-dot"></span> GLOBAL CHAT · NO REGISTRATION</span>
+                <h1 id="mainTitle">Chat with the world</h1>
+                <p id="mainSub">Pick a mode, meet someone new, and make a stranger's day.</p>
+              </div>
+              <div class="main-head-actions">
+                <button class="soft-btn" id="interestsBtn" type="button">
+                  <svg class="ic"><use href="#i-sparkles"></use></svg>
+                  <span>Interests</span>
+                  <span class="count-badge" id="interestBtnBadge">4</span>
+                </button>
+                <div class="mode-switch" id="modeSwitch" role="group" aria-label="Chat mode">
+                  <button type="button" class="mode-btn is-active" data-mode="video" aria-pressed="true">
+                    <span aria-hidden="true">🎥</span> Video + chat
+                  </button>
+                  <button type="button" class="mode-btn" data-mode="chat" aria-pressed="false">
+                    <span aria-hidden="true">💬</span> Chat only
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace" id="workspace">
+              <section class="stage-panel" id="stagePanel" aria-label="Video chat">
+                <div class="stage-toolbar">
+                  <span class="stage-status" id="stageStatus">
+                    <span class="live-dot"></span><span id="stageStatusText">Ready when you are</span>
+                  </span>
+                  <span class="shared-pill" id="sharedInterestPill" hidden></span>
+                  <button class="icon-btn stage-fs" id="fsBtn" type="button" aria-label="Fullscreen" title="Fullscreen">
+                    <svg class="ic"><use href="#i-fullscreen"></use></svg>
+                  </button>
+                </div>
+
+                <div class="video-stage" id="videoStage">
+                  <video id="remoteVideo" autoplay playsinline></video>
+
+                  <div class="stage-placeholder" id="stagePlaceholder">
+                    <div class="orb orb-a" data-parallax="14" aria-hidden="true"></div>
+                    <div class="orb orb-b" data-parallax="9" aria-hidden="true"></div>
+                    <div class="placeholder-badge"><svg class="ic"><use href="#i-globe"></use></svg> The world is online</div>
+                    <h2>Meet someone <span class="mg-word">new</span></h2>
+                    <p>Start a random video match or keep it text-first. No account, no pressure.</p>
+                    <button class="primary-btn placeholder-start" id="placeholderStartBtn" type="button">
+                      <svg class="ic"><use href="#i-video"></use></svg> Start random chat
+                    </button>
+                    <div class="placeholder-meta">
+                      <span><i class="live-dot"></i> Live matching</span>
+                      <span>·</span>
+                      <span>Leave anytime</span>
+                    </div>
+                  </div>
+
+                  <div class="searching-state" id="searchingState" hidden>
+                    <div class="radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+                    <h2>Finding someone for you…</h2>
+                    <p id="searchingSub">Looking for a stranger who shares your energy.</p>
+                    <div class="search-chips" id="searchChips"></div>
+                    <button class="soft-dark-btn" id="searchStopBtn" type="button">Stop searching</button>
+                  </div>
+
+                  <div class="remote-off" id="remoteOff" hidden>
+                    <div class="avatar avatar-xl" id="remoteAvatar">A</div>
+                    <strong>Camera is off</strong>
+                    <p>You can still talk in chat.</p>
+                  </div>
+
+                  <div class="partner-tag" id="partnerTag" hidden>
+                    <span class="live-dot"></span>
+                    <span id="partnerTagText">Anonymous stranger</span>
+                  </div>
+
+                  <div class="local-pip" id="localPip" hidden>
+                    <video id="localVideo" autoplay playsinline muted></video>
+                    <span class="pip-label">You</span>
+                    <span class="pip-off" id="localPipOff" hidden>Camera off</span>
+                  </div>
+
+                  <div class="stage-interests" id="stageInterests" hidden></div>
+                </div>
+
+                <div class="stage-actions">
+                  <button class="primary-btn" id="startBtn" type="button">
+                    <svg class="ic"><use href="#i-play"></use></svg><span>Start</span>
+                  </button>
+                  <button class="ghost-btn" id="nextBtn" type="button" disabled>
+                    <svg class="ic"><use href="#i-arrow-right"></use></svg><span>Next</span>
+                  </button>
+                  <button class="ghost-btn" id="stopBtn" type="button" disabled>
+                    <svg class="ic"><use href="#i-stop"></use></svg><span>Stop</span>
+                  </button>
+                  <span class="action-spacer"></span>
+                  <button class="round-btn" id="micBtn" type="button" disabled aria-label="Toggle microphone" title="Microphone">
+                    <svg class="ic"><use href="#i-mic"></use></svg>
+                  </button>
+                  <button class="round-btn" id="camBtn" type="button" disabled aria-label="Toggle camera" title="Camera">
+                    <svg class="ic"><use href="#i-camera"></use></svg>
+                  </button>
+                  <button class="round-btn danger-round" id="reportBtn" type="button" disabled aria-label="Report user" title="Report">
+                    <svg class="ic"><use href="#i-flag"></use></svg>
+                  </button>
+                </div>
+              </section>
+
+              <section class="chat-panel" id="chatPanel" aria-label="Chat">
+                <header class="chat-head">
+                  <span class="avatar avatar-md chat-avatar" id="chatAvatar">Y</span>
+                  <div class="chat-id">
+                    <strong id="chatName">Y99 Lobby</strong>
+                    <span id="chatStatus"><i class="live-dot"></i> Everyone is welcome</span>
+                  </div>
+                  <div class="chat-head-actions">
+                    <span class="chat-mode-badge" id="chatModeBadge">VIDEO</span>
+                    <button class="icon-btn" id="chatSafetyBtn" type="button" aria-label="Safety information" title="Safety">
+                      <svg class="ic"><use href="#i-shield"></use></svg>
+                    </button>
+                    <button class="icon-btn danger-icon" id="chatReportBtn" type="button" aria-label="Report user" title="Report" disabled>
+                      <svg class="ic"><use href="#i-flag"></use></svg>
+                    </button>
+                  </div>
+                </header>
+
+                <div class="chat-banner" id="chatBanner">
+                  <span class="banner-icon"><svg class="ic"><use href="#i-sparkles"></use></svg></span>
+                  <div class="banner-copy">
+                    <strong id="bannerTitle">No registration. Just say hi.</strong>
+                    <p id="bannerText">Join a random chat or drop into an interest room. Keep it kind and safe.</p>
+                  </div>
+                  <button class="banner-btn" id="helloBtn" type="button">Say hello</button>
+                </div>
+
+                <div class="group-members" id="groupMembers" hidden></div>
+
+                <div class="chat-scroll" id="chatScroll">
+                  <div class="messages" id="messages" aria-live="polite"></div>
+                  <div class="typing-row" id="typingRow" hidden>
+                    <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span id="typingText">Stranger is typing…</span>
+                  </div>
+                </div>
+
+                <div class="chat-only-bar" id="chatOnlyBar" hidden>
+                  <span class="chat-only-status"><span class="live-dot"></span><span id="chatOnlyStatusText">Chat-only mode</span></span>
+                  <div class="chat-only-actions">
+                    <button class="primary-btn small" id="chatStartBtn" type="button"><svg class="ic"><use href="#i-play"></use></svg><span>Start</span></button>
+                    <button class="ghost-btn small" id="chatNextBtn" type="button" disabled><svg class="ic"><use href="#i-arrow-right"></use></svg><span>Next</span></button>
+                    <button class="ghost-btn small" id="chatStopBtn" type="button" disabled><svg class="ic"><use href="#i-stop"></use></svg><span>Stop</span></button>
+                    <button class="round-btn danger-round small" id="chatOnlyReportBtn" type="button" disabled aria-label="Report user"><svg class="ic"><use href="#i-flag"></use></svg></button>
+                  </div>
+                </div>
+
+                <div class="recorder-bar" id="recorderBar" hidden>
+                  <span class="rec-dot" aria-hidden="true"></span>
+                  <span class="rec-label">Recording voice note</span>
+                  <strong id="recTime">0:00</strong>
+                  <span class="rec-limit">/ 0:20</span>
+                  <span class="rec-spacer"></span>
+                  <button class="text-btn" id="recCancelBtn" type="button">Cancel</button>
+                  <button class="primary-btn small" id="recSendBtn" type="button"><svg class="ic"><use href="#i-send"></use></svg>Send</button>
+                </div>
+
+                <form class="composer" id="chatForm" autocomplete="off">
+                  <div class="emoji-wrap">
+                    <button class="composer-icon" id="emojiBtn" type="button" aria-label="Insert emoji" title="Emoji">
+                      <span aria-hidden="true">☺</span>
+                    </button>
+                    <div class="emoji-pop" id="emojiPop" hidden>
+                      <button type="button" data-emoji="😀">😀</button>
+                      <button type="button" data-emoji="😂">😂</button>
+                      <button type="button" data-emoji="❤️">❤️</button>
+                      <button type="button" data-emoji="👍">👍</button>
+                      <button type="button" data-emoji="🔥">🔥</button>
+                      <button type="button" data-emoji="🎉">🎉</button>
+                      <button type="button" data-emoji="😮">😮</button>
+                      <button type="button" data-emoji="😢">😢</button>
+                      <button type="button" data-emoji="🙏">🙏</button>
+                      <button type="button" data-emoji="👋">👋</button>
+                      <button type="button" data-emoji="✨">✨</button>
+                      <button type="button" data-emoji="🌍">🌍</button>
+                    </div>
+                  </div>
+                  <button class="composer-icon voice-type-btn" id="voiceTypeBtn" type="button" aria-label="Voice typing" title="Voice typing" hidden>
+                    <svg class="ic"><use href="#i-keyboard-mic"></use></svg>
+                  </button>
+                  <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Waiting for a chat…"
+                    maxlength="500"
+                    autocomplete="off"
+                    aria-label="Message"
+                    disabled
+                  />
+                  <button class="composer-icon voice-note-btn" id="voiceNoteBtn" type="button" aria-label="Record a voice note" title="Voice note" hidden>
+                    <svg class="ic"><use href="#i-mic"></use></svg>
+                  </button>
+                  <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message" disabled>
+                    <svg class="ic"><use href="#i-send"></use></svg>
+                  </button>
+                </form>
+                <p class="composer-note" id="composerNote">Messages are moderated. Never share personal information.</p>
+              </section>
+            </div>
+
+            <div class="main-foot">
+              <span><svg class="ic"><use href="#i-shield"></use></svg> Moderated 18+ community</span>
+              <span class="main-foot-links">
+                <button type="button" id="footRules">Community rules</button>
+                <button type="button" id="footInterests">Matching</button>
+                <button type="button" id="footTheme">Theme</button>
+              </span>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 18+ gate ============ -->
+    <div class="modal gate-modal" id="ageModal" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card gate-card">
+        <div class="gate-strip">Y99 VIBE · ADULTS ONLY</div>
+        <div class="gate-body" id="gateBody">
+          <div class="gate-icon" aria-hidden="true">18<span>+</span></div>
+          <h2 id="gateTitle">An adults-only space</h2>
+          <p class="gate-lead">Y99 Vibe is a live community for adults aged 18 and over. By continuing you confirm your age and agree to keep every chat respectful.</p>
+          <ul class="gate-rules">
+            <li><svg class="ic"><use href="#i-check"></use></svg> No nudity or explicit content</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg> No harassment, hate or threats</li>
+            <li><svg class="ic"><use href="#i-check"></use></svg> Report anything that feels wrong</li>
+          </ul>
+          <div class="gate-actions">
+            <button class="primary-btn" id="ageYes" type="button">I am 18 or older</button>
+            <button class="ghost-btn" id="ageNo" type="button">Leave</button>
+          </div>
+          <p class="gate-note">Your choice is remembered on this device. You can leave at any time.</p>
+        </div>
+        <div class="gate-body" id="gateRestricted" hidden>
+          <div class="gate-icon restricted" aria-hidden="true"><svg class="ic"><use href="#i-lock"></use></svg></div>
+          <h2>Access restricted</h2>
+          <p class="gate-lead">This service is only available to adults aged 18 and over. Please close this page.</p>
+          <button class="ghost-btn" id="ageBack" type="button">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Interests & matching ============ -->
+    <div class="modal" id="interestsModal" role="dialog" aria-modal="true" aria-labelledby="interestsTitle" hidden>
+      <div class="modal-backdrop" data-close="interests"></div>
+      <div class="modal-card wide">
+        <header class="modal-head">
+          <div>
+            <h2 id="interestsTitle">Interests &amp; matching</h2>
+            <p>Find people who care about the same things — or keep it completely random.</p>
+          </div>
+          <button class="icon-btn modal-x" type="button" data-close="interests" aria-label="Close">
+            <svg class="ic"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="setting-row">
+            <div>
+              <strong>Enable interests match</strong>
+              <p>Prefer strangers who share at least one of your active interests.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="useInterestsToggle" checked />
+              <span aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="section-head">
+            <span class="section-label">Your interests</span>
+            <span class="section-meta" id="interestCounter">4 active · 4 saved</span>
+          </div>
+          <div class="interest-chips" id="interestChips"></div>
+          <form class="add-interest" id="addInterestForm" autocomplete="off">
+            <input id="addInterestInput" type="text" maxlength="24" placeholder="Add your own, e.g. cooking, trekking, books" />
+            <button class="outline-btn" type="submit">Add</button>
+          </form>
+          <p class="hint">Tap a saved interest to turn it on or off. Max 5 active · 10 saved. Use × to remove.</p>
+
+          <div class="section-head wait-head">
+            <span class="section-label">How long to wait before a random match?</span>
+          </div>
+          <p class="hint">If interests are enabled, we widen the search to everyone after this wait.</p>
+          <div class="wait-grid" id="waitOptions" role="group" aria-label="Interest wait time">
+            <button type="button" data-wait="5000">5s</button>
+            <button type="button" data-wait="10000">10s</button>
+            <button type="button" data-wait="15000" class="is-active">15s</button>
+            <button type="button" data-wait="30000">30s</button>
+            <button type="button" data-wait="60000">1m</button>
+            <button type="button" data-wait="300000">5m</button>
+            <button type="button" data-wait="900000">15m</button>
+            <button type="button" data-wait="3600000">1h</button>
+            <button type="button" data-wait="forever">Forever</button>
+          </div>
+        </div>
+        <footer class="modal-foot">
+          <span class="foot-note"><svg class="ic"><use href="#i-lock"></use></svg> Saved only on this device</span>
+          <span class="foot-actions">
+            <button class="ghost-btn" type="button" data-close="interests">Close</button>
+            <button class="primary-btn" id="interestsSave" type="button">Save preferences</button>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============ Preferences ============ -->
+    <div class="modal" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsTitle" hidden>
+      <div class="modal-backdrop" data-close="prefs"></div>
+      <div class="modal-card">
+        <header class="modal-head">
+          <div>
+            <h2 id="prefsTitle">Preferences</h2>
+            <p>Small adjustments. Everything stays on this device.</p>
+          </div>
+          <button class="icon-btn modal-x" type="button" data-close="prefs" aria-label="Close">
+            <svg class="ic"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="setting-block">
+            <span class="section-label">Appearance</span>
+            <div class="segment" id="themeSegment" role="group" aria-label="Theme">
+              <button type="button" data-theme-choice="light" class="is-active"><svg class="ic"><use href="#i-sun"></use></svg> Light</button>
+              <button type="button" data-theme-choice="dark"><svg class="ic"><use href="#i-moon"></use></svg> Dark</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Mobile preview mode</strong>
+              <p>Center the app in a 430px phone shell on desktop.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="mobileModeToggle" />
+              <span aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Voice typing</strong>
+              <p id="voiceTypingHint">Dictate messages with your browser's speech recognition.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="voiceTypingToggle" checked />
+              <span aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="setting-block">
+            <span class="section-label">Display name</span>
+            <div class="name-row">
+              <span class="avatar avatar-sm" id="prefsAvatar">L</span>
+              <input id="displayNameInput" type="text" maxlength="24" autocomplete="off" aria-label="Display name" />
+              <button class="outline-btn" id="shuffleNameBtn" type="button">Shuffle</button>
+            </div>
+            <p class="hint">A nickname is enough. No registration, no profile.</p>
+          </div>
+
+          <div class="safety-note">
+            <svg class="ic"><use href="#i-shield"></use></svg>
+            <p><strong>Stay in control.</strong> You can skip, stop or report at any time. Never share your address, phone number or financial details.</p>
+          </div>
+        </div>
+        <footer class="modal-foot">
+          <span class="foot-note">Y99 Vibe · guest build</span>
+          <span class="foot-actions">
+            <button class="ghost-btn" type="button" data-close="prefs">Close</button>
+            <button class="primary-btn" id="prefsSave" type="button">Save</button>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============ Report ============ -->
+    <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+      <div class="modal-backdrop" data-close="report"></div>
+      <div class="modal-card compact">
+        <header class="modal-head">
+          <div>
+            <h2 id="reportTitle">Report this user?</h2>
+            <p>Reports are confidential. You will be disconnected immediately.</p>
+          </div>
+          <button class="icon-btn modal-x" type="button" data-close="report" aria-label="Close">
+            <svg class="ic"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="report-options">
+            <span><svg class="ic"><use href="#i-shield"></use></svg> Nudity or sexual content</span>
+            <span><svg class="ic"><use href="#i-shield"></use></svg> Harassment, hate or threats</span>
+            <span><svg class="ic"><use href="#i-shield"></use></svg> Spam, scams or impersonation</span>
+            <span><svg class="ic"><use href="#i-shield"></use></svg> Other behaviour that feels unsafe</span>
+          </div>
+          <p class="hint">Only the reported user is recorded. Your report helps keep the community safe.</p>
+        </div>
+        <footer class="modal-foot">
+          <span class="foot-actions push-right">
+            <button class="ghost-btn" type="button" data-close="report">Cancel</button>
+            <button class="danger-btn" id="reportConfirmBtn" type="button"><svg class="ic"><use href="#i-flag"></use></svg> Report &amp; disconnect</button>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============ Safety ============ -->
+    <div class="modal" id="safetyModal" role="dialog" aria-modal="true" aria-labelledby="safetyTitle" hidden>
+      <div class="modal-backdrop" data-close="safety"></div>
+      <div class="modal-card">
+        <header class="modal-head">
+          <div>
+            <h2 id="safetyTitle">Safety &amp; moderation</h2>
+            <p>A clean chat starts with all of us.</p>
+          </div>
+          <button class="icon-btn modal-x" type="button" data-close="safety" aria-label="Close">
+            <svg class="ic"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="safety-list">
+            <div><strong>Keep it respectful</strong><p>No nudity, hate speech, threats, spam or explicit content on video or chat.</p></div>
+            <div><strong>Protect your privacy</strong><p>Never share your full name, address, phone number, passwords or payment details.</p></div>
+            <div><strong>Use the controls</strong><p>Press Next to skip, Stop to leave, or Report to flag a partner and disconnect instantly.</p></div>
+            <div><strong>Adults only</strong><p>You must be 18 or older. If someone appears underage, report and leave the chat.</p></div>
+          </div>
+        </div>
+        <footer class="modal-foot">
+          <span class="foot-note">Moderation is applied to text messages.</span>
+          <span class="foot-actions"><button class="primary-btn" type="button" data-close="safety">Got it</button></span>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/motion.js"></script>
+    <script src="/v2.js"></script>
+  </body>
+</html>
